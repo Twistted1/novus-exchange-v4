@@ -43,7 +43,10 @@ export const DEFAULT_CMS_CONFIG: SupabaseCmsConfig = {
 
 export class ArticleService {
   static sanitizeArticle(raw: any, index: number = 0): Article {
-    const fallback = ARTICLES_DATA[index % ARTICLES_DATA.length] || ARTICLES_DATA[0];
+    const fallback: Article = ARTICLES_DATA[index % ARTICLES_DATA.length] || ARTICLES_DATA[0] || {
+      id: index + 1, category: "Geopolitics" as Article["category"], title: "", excerpt: "", content: "",
+      wordCount: 0, imageUrl: "", date: "", readTime: 5, tags: [], author: AUTHORS["Marcio"]
+    };
     const content = typeof raw.content === "string" ? raw.content : fallback.content;
     const computedWords = content.trim().split(/\s+/).filter(Boolean).length;
     const wordCount = typeof raw.wordCount === "number" ? raw.wordCount : (typeof raw.word_count === "number" ? raw.word_count : computedWords);
