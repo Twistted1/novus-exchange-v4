@@ -129,6 +129,11 @@ export class ArticleService {
               if (rid !== undefined && rid !== a.id) articleMap.delete(a.id);
             });
             remote.forEach((r) => articleMap.set(r.id, r));
+            // Articles retired from both the CMS and the bundled list must not linger from a visitor's old local copy.
+            const keep = new Set<number>([...baseArticles.map((a) => a.id), ...remote.map((r) => r.id)]);
+            Array.from(articleMap.keys()).forEach((id) => {
+              if (!keep.has(id)) articleMap.delete(id);
+            });
           }
         } else {
           console.warn("Supabase responded with status", res.status);
